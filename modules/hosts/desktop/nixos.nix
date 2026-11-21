@@ -92,6 +92,11 @@
 
       programs.fuse.userAllowOther = true;
 
+      # Lets generic dynamically-linked Linux binaries run unpatched
+      # (e.g. aapt2 and other prebuilt tools Gradle/Android Studio pull
+      # from Google Maven, which aren't built for NixOS).
+      programs.nix-ld.enable = true;
+
       # Enable CUPS to print documents.
       services.printing.enable = true;
 
