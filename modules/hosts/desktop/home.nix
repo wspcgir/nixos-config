@@ -31,6 +31,7 @@
         let
           from-nixpkgs = with pkgs; [
             cavasik # Audio visualizer
+            claude-code # LLM Agent
             gitu # Git CLI
             glance # dashboards
             kitty # required by hyprland
