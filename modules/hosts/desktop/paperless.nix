@@ -30,7 +30,7 @@
         PAPERLESS_OCR_MODE = "skip";
         PAPERLESS_OCR_LANGUAGE = "eng";
         PAPERLESS_AUTO_LOGIN_USERNAME = "admin";
-        PAPERLESS_FILENAME_FORMAT = "{created_year}/{correspondent}/{title}";
+        PAPERLESS_FILENAME_FORMAT = "{{created_year}}/{{correspondent}}/{{title}}";
       };
     };
 
