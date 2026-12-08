@@ -1,7 +1,7 @@
 { ... }: {
   flake.nixosModules."desktop/paperless" = { ... }: let 
     drive = (import ./static/_drives.nix).wd14tb;
-    consumptionDir = "${drive.extMount}/books";
+    consumptionDir = "${drive.extMount}/paperless-watch";
     mediaDir = "${drive.extMount}/paperless";
     mountUnits = {
       unitConfig = {
