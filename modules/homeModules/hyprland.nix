@@ -74,6 +74,20 @@ module: {
               "SUPER,Q,killactive"
               "SUPER,F,togglefloating,"
             ];
+
+            switch = let 
+              windowSwitcher = pkgs.writeShellApplication {
+                name = "window-switcher";
+                runtimeInputs = with pkgs; [
+                  jq
+                  wofi
+                  hyprland
+                ];
+                text = builtins.readFile ./hyprland/scripts/_window-switch.sh;
+              };
+            in [
+              "SUPER+SHIFT,SPACE,exec, ${windowSwitcher}/bin/window-switcher"
+            ];
           };
 
           launch.application = [
