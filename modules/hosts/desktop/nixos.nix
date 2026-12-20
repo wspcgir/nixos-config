@@ -68,6 +68,10 @@
         modesetting.enable = true;
         powerManagement.enable = true;
         nvidiaSettings = true;
+        # Keeps the GPU initialized instead of idling at P8, so CUDA
+        # contexts (e.g. ollama) don't take 20-30s to cold-start and
+        # blow past ollama's 30s GPU-discovery timeout, falling back to CPU.
+        nvidiaPersistenced = true;
       };
       hardware.graphics = {
         enable = true;
