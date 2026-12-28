@@ -116,8 +116,17 @@ module: {
             "CTRL,F6,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
             "CTRL,F7,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
           ];
-          misc = [
+          misc = let 
+            lockscreen = pkgs.writeShellApplication {
+              name = "lock-screen";
+              runtimeInputs = with pkgs; [
+                hyprlock
+              ];
+              text = builtins.readFile ./hyprland/scripts/_lock-screen.sh;
+            };
+          in [
             "SUPER+CTRL,Q,exec,hyprlock"
+            "SUPER+SHIFT+CTRL,Q,exec,${lockscreen}/bin/lock-screen"
             ''SUPER,P,exec,grim -g "$(slurp)" - | swappy -f -''
             "SUPER,code:60,exec,wofi-emoji"
           ];
