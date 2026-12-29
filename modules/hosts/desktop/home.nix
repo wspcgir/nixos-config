@@ -39,6 +39,7 @@
             inkscape # Vector art
             rclone # file transfer
             streamrip # music downloading
+            tailscale # VPN
             telegram-desktop
             wlsunset # screen temperature
             yt-dlp # Youtube downloader
