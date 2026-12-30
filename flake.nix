@@ -2,7 +2,7 @@
   description = "NixOS flake";
   inputs = {
     # Nix package set
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Utilities for structuring the configuration
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -11,11 +11,11 @@
     import-tree.url = "github:vic/import-tree";
 
     # MacOS Configuration
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     # Modules to define user packages, services and dot files
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Secrets management within config

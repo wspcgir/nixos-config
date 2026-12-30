@@ -1,7 +1,7 @@
 { inputs, ... }: {
   flake.homeModules.nvf = { pkgs, lib, ... }: {
 
-    imports = [ inputs.nvf.homeManagerModules.default ];
+    imports = [ inputs.nvf.homeModules.default ];
 
     programs.nvf =
       let
@@ -25,8 +25,11 @@
           vim = {
             theme = {
               enable = true;
-              name = "gruvbox";
-              style = "dark";
+              default = "gruvbox";
+              themes.gruvbox = {
+                enable = true;
+                setupOpts.style = "dark";
+              };
             };
             viAlias = true;
             vimAlias = true;

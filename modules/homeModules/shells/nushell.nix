@@ -2,6 +2,7 @@
   flake.homeModules.nushell = {pkgs,...}: {
     programs.nushell = {
       enable = true;
+      loadSessionVariables = false;
       extraConfig = builtins.readFile ./nushell/_config.nu;
       shellAliases = config.common-lib.aliases;
     };

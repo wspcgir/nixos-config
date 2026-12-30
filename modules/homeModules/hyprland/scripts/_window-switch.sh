@@ -15,4 +15,4 @@ done < <(
 
 # `|| true` prevents `set -e` from exiting with an error if you hit Escape
 choice=$(printf '%s' "$labels" | wofi --dmenu --prompt "Windows" || true)
-[ -n "$choice" ] && hyprctl dispatch focuswindow "address:${addr_map[$choice]}"
+[ -n "$choice" ] && hyprctl dispatch "hl.dsp.focus({ window = \"address:${addr_map[$choice]}\" })"
