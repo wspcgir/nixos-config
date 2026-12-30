@@ -31,6 +31,10 @@
         # drive getting lost after suspends
         "usbcore.autosuspend=-1"
         "xhci_hcd.quirks=270336"
+        # Suspend keeps hanging at "PM: suspend entry" with no resume,
+        # requiring a hard reset. This logs per-device suspend/resume
+        # ordering so the next hang shows which device actually stalled.
+        "pm_debug_messages"
       ];
 
       # Networking
