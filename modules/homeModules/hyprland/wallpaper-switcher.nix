@@ -43,8 +43,10 @@ module: {
           update_monitor_color "$mon"
         done
 
-        # Listen to the Hyprland IPC socket
-        ${pkgs.socat}/bin/socat - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" | while read -r line; do
+        # Listen to the Hyprland IPC socket. -u (unidirectional, socket -> stdout)
+        # is required: under systemd stdin is /dev/null, and bidirectional
+        # socat would see EOF on stdin and exit after 0.5s, restart-looping.
+        ${pkgs.socat}/bin/socat -u "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" - | while read -r line; do
           if echo "$line" | grep -qE "^(workspace|focusedmon)>>"; then
             ACTIVE_MON=$(hyprctl monitors -j | ${pkgs.jq}/bin/jq -r '.[] | select(.focused == true) | .name')
             update_monitor_color "$ACTIVE_MON"
